@@ -116,6 +116,9 @@ chmod u+w testsuite/configure
 chmod 644 example/*
 
 %build
+# K&R definitions. cc -std=gnu23 rejects them; the later -std wins.
+CFLAGS="${CFLAGS:-%{optflags}} -std=gnu17"
+export CFLAGS
 %configure \
 	--enable-gcc \
 	--enable-shared
