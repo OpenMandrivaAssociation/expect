@@ -63,6 +63,9 @@ expect-5.45.4.1-fix-mkpasswd.patch
 # never includes stdlib.h. C23 then rejects exit(), PTY_TYPE stays
 # empty, and configure looks for pty_.c.
 expect-5.45.4.1-termios-stdlib.patch
+# Tcl 9.1 dropped the int/Tcl_Size compatibility macros and Tcl_UtfNcmp
+# no longer accepts Tcl_UniChar.
+expect-5.45.4.1-tcl91.patch
 
 %description
 Expect is a tcl extension for automating interactive applications such

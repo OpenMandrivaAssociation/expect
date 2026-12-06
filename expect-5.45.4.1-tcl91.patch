@@ -1,0 +1,54 @@
+--- a/exp_inter.c	2026-12-06 07:22:12.857571176 +0100
++++ b/exp_inter.c	2026-12-06 07:22:12.640963291 +0100
+@@ -793,7 +793,11 @@
+ 	if (!new_cmd) return TCL_ERROR;
+ 
+ 	/* Replace old arguments with result of reparse */
+-	Tcl_ListObjGetElements (interp, new_cmd, &objc, &objv);
++	{
++	    Tcl_Size nobj;
++	    Tcl_ListObjGetElements (interp, new_cmd, &nobj, &objv);
++	    objc = (int) nobj;
++	}
+ 
+     } else if ((objc == 3) && streq(Tcl_GetString(objv[1]),"-brace")) {
+ 	/* expect -brace {...} ... fake command line for reparsing */
+@@ -805,7 +809,11 @@
+ 	new_cmd = exp_eval_with_one_arg(clientData,interp,new_objv);
+ 	if (!new_cmd) return TCL_ERROR;
+ 	/* Replace old arguments with result of reparse */
+-	Tcl_ListObjGetElements (interp, new_cmd, &objc, &objv);
++	{
++	    Tcl_Size nobj;
++	    Tcl_ListObjGetElements (interp, new_cmd, &nobj, &objv);
++	    objc = (int) nobj;
++	}
+     }
+ 
+     objv_copy = objv;
+--- a/exp_command.c	2026-12-06 07:22:12.857210560 +0100
++++ b/exp_command.c	2026-12-06 07:22:12.641259916 +0100
+@@ -2115,7 +2115,11 @@
+ 	    rc = TCL_ERROR;
+ 	    goto finish;
+ 	}
+-	if (want_cooked) string = exp_cook(string,&len);
++	if (want_cooked) {
++	    int cooklen = (int) len;
++	    string = exp_cook(string, &cooklen);
++	    len = cooklen;
++	}
+ 
+ 	switch (send_style) {
+ 	    case SEND_STYLE_PLAIN:
+--- a/retoglob.c	2024-10-11 18:19:41.000000000 +0200
++++ b/retoglob.c	2026-12-06 07:22:12.640490734 +0100
+@@ -100,7 +100,7 @@
+ #define CHOPC(c) {while (*str != (c) && strlen) CHOP(1) ;}
+ #define EMIT(c)  {lastsz = 1; *nexto++ = (c);}
+ #define EMITX(c) {lastsz++;   *nexto++ = (c);}
+-#define MATCH(lit) ((strlen >= (sizeof (lit)/sizeof (Tcl_UniChar))) && (0 == Tcl_UtfNcmp (str,(lit),sizeof(lit)/sizeof (Tcl_UniChar))))
++#define MATCH(lit) ((strlen >= (sizeof (lit)/sizeof (Tcl_UniChar))) && (0 == memcmp (str,(lit),sizeof (lit))))
+ #define MATCHC(c) (strlen && (*str == (c)))
+ #define PUSHPAREN {*nextp++ = nexto;}
+ #define UNEMIT {nexto -= lastsz; lastsz = -1;}
