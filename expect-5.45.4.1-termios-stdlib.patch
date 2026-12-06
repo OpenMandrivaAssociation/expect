@@ -1,0 +1,11 @@
+--- expect-5.45.4.1/configure.in	2026-12-06 06:30:22.618363290 +0100
++++ expect-5.45.4.1/configure.in	2026-12-06 06:30:22.635649460 +0100
+@@ -765,7 +765,7 @@
+ #  include <inttypes.h>
+ #  endif
+ #  include <termios.h> 
+-#  #include <stdlib.h>
++#  include <stdlib.h>
+   int main()
+   {
+     struct termios tmp;

@@ -59,6 +59,10 @@ expect-5.45-passmass-su-full-path.patch
 expect-5.45-mkpasswd-man.patch
 expect-5.45.4.1-compile.patch
 expect-5.45.4.1-fix-mkpasswd.patch
+# configure.in has "#  #include <stdlib.h>", so the termios probe
+# never includes stdlib.h. C23 then rejects exit(), PTY_TYPE stays
+# empty, and configure looks for pty_.c.
+expect-5.45.4.1-termios-stdlib.patch
 
 %description
 Expect is a tcl extension for automating interactive applications such
