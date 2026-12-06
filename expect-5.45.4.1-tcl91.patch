@@ -52,3 +52,31 @@
  #define MATCHC(c) (strlen && (*str == (c)))
  #define PUSHPAREN {*nextp++ = nexto;}
  #define UNEMIT {nexto -= lastsz; lastsz = -1;}
+--- a/expect.c
++++ b/expect.c
+@@ -1415,7 +1415,11 @@
+
+     if (new_cmd) {
+ 	/* Replace old arguments with result of the reparse */
+-	Tcl_ListObjGetElements (interp, new_cmd, &objc, (Tcl_Obj***) &objv);
++	{
++	    Tcl_Size nobj;
++	    Tcl_ListObjGetElements (interp, new_cmd, &nobj, (Tcl_Obj***) &objv);
++	    objc = (int) nobj;
++	}
+     }
+
+     if (objc > 1 && (Tcl_GetString(objv[1])[0] == '-')) {
+@@ -2586,7 +2590,11 @@
+
+     if (new_cmd) {
+ 	/* Replace old arguments with result of the reparse */
+-	Tcl_ListObjGetElements (interp, new_cmd, &objc, (Tcl_Obj***) &objv);
++	{
++	    Tcl_Size nobj;
++	    Tcl_ListObjGetElements (interp, new_cmd, &nobj, (Tcl_Obj***) &objv);
++	    objc = (int) nobj;
++	}
+     }
+
+     Tcl_GetTime (&temp_time);
